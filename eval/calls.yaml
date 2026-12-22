@@ -1,0 +1,99 @@
+# Spoken calls over the simulated phone line. Steps: say | nod (while the agent talks) | interrupt (talk over the agent).
+# answers: if the agent asks this again after the step, its first hearing was lost and the caller repeats the step.
+- id: toothache
+  title: Toothache, with a nod and a correction
+  voice: vits-piper-hi_IN-pratham-medium
+  steps:
+    - say: "नमस्ते, मुझे दाँत में बहुत दर्द है, डॉक्टर को दिखाना है"
+    - {say: "कल शाम को", answers: "किस दिन"}
+    - {nod: "हाँ हाँ", after: 0.8}
+    - say: "शाम सात बजे कर दीजिए"
+    - {say: "मेरा नाम राहुल वर्मा है", answers: "नाम बता"}
+    - {interrupt: "नहीं नहीं, छह बजे कर दीजिए", after: 1.4, answers: "क्या बदलना"}
+    - say: "हाँ जी, कन्फर्म कर दीजिए"
+    - say: "नहीं, बस, धन्यवाद"
+  want: {booked: ["sharma 2026-12-23 18:00"], outcome: booked}
+- id: fever-today
+  title: Fever, earliest slot today, question in the middle
+  voice: vits-piper-hi_IN-rohan-medium
+  steps:
+    - {say: "मुझे बुखार है, आज डॉक्टर को दिखाना है", answers: "किस दिन"}
+    - say: "डॉक्टर की फीस कितनी है"
+    - say: "पहला वाला ठीक है"
+    - {say: "सुरेश यादव", answers: "नाम बता"}
+    - say: "हाँ जी"
+    - say: "नहीं, धन्यवाद"
+  want: {booked: ["rao 2026-12-22 10:30"], outcome: booked}
+- id: reschedule
+  title: Move an appointment
+  voice: vits-piper-hi_IN-pratham-medium
+  existing: sharma 2026-12-23 18:00 Rahul Verma
+  steps:
+    - say: "मेरा अपॉइंटमेंट बदलना है"
+    - {say: "परसों सुबह ग्यारह बजे", answers: "किस दिन"}
+    - {nod: "अच्छा", after: 0.7}
+    - say: "हाँ जी"
+    - say: "नहीं, बस"
+  want: {booked: ["sharma 2026-12-24 11:00"], outcome: rescheduled}
+- id: cancel
+  title: Cancel an appointment
+  voice: vits-piper-hi_IN-rohan-medium
+  existing: rao 2026-12-24 10:00 Suman Devi
+  steps:
+    - say: "मुझे अपॉइंटमेंट कैंसिल करना है"
+    - say: "हाँ जी, कर दीजिए"
+    - say: "नहीं, धन्यवाद"
+  want: {booked: [], outcome: cancelled}
+- id: emergency
+  title: Chest pain
+  voice: vits-piper-hi_IN-pratham-medium
+  steps:
+    - {say: "मेरे पापा के सीने में बहुत दर्द हो रहा है", answers: "दर्द कहाँ"}
+  want: {booked: [], outcome: emergency}
+- id: human
+  title: Asks for a person
+  voice: vits-piper-hi_IN-rohan-medium
+  steps:
+    - say: "मुझे किसी इंसान से बात करनी है"
+  want: {booked: [], outcome: handoff}
+- id: english
+  title: English caller, skin specialist
+  voice: vits-piper-en_US-ryan-medium
+  steps:
+    - say: "Hello, I want to book an appointment with the skin doctor."
+    - {say: "Tomorrow at eleven in the morning, please.", answers: "hich day"}
+    - {say: "My name is David Miller.", answers: "patient's name"}
+    - say: "Yes, please confirm it."
+    - say: "No, thank you."
+  want: {booked: ["mehta 2026-12-23 11:00"], outcome: booked}
+- id: sunday
+  title: Asks for a Sunday, talks over the answer
+  voice: vits-piper-hi_IN-rohan-medium
+  steps:
+    - say: "डॉक्टर मेहता से मिलना है"
+    - {say: "रविवार को", answers: "किस दिन"}
+    - {interrupt: "अच्छा तो फिर शनिवार को दोपहर बारह बजे", after: 1.8}
+    - {say: "मेरा नाम इमरान खान है", answers: "नाम बता"}
+    - say: "हाँ जी"
+    - say: "नहीं, धन्यवाद"
+  want: {booked: ["mehta 2026-12-26 12:00"], outcome: booked}
+- id: questions
+  title: Only questions
+  voice: vits-piper-hi_IN-pratham-medium
+  steps:
+    - say: "क्लिनिक कितने बजे तक खुला है"
+    - {nod: "हाँ जी", after: 1.2}
+    - say: "पार्किंग है क्या"
+    - say: "नहीं, धन्यवाद"
+  want: {booked: [], outcome: answered}
+- id: checkup
+  title: Sugar check-up next week
+  voice: vits-piper-hi_IN-pratham-medium
+  steps:
+    - say: "मुझे शुगर चेक करवाना है"
+    - {say: "सोमवार सुबह दस बजे", answers: "किस दिन"}
+    - {say: "अनिल कुमार", answers: "नाम बता"}
+    - {interrupt: "नहीं, शाम को छह बजे", after: 1.5, answers: "कितने बजे"}
+    - say: "ठीक है, कन्फर्म"
+    - say: "नहीं, बस"
+  want: {booked: ["rao 2026-12-28 18:00"], outcome: booked}

@@ -1,0 +1,883 @@
+{
+ "summary": {
+  "calls": 10,
+  "snr_db": 20,
+  "tasks_completed": 9,
+  "answers": 43,
+  "latency_p50_ms": 1047,
+  "latency_p95_ms": 2332,
+  "interruptions": 3,
+  "stop_median_ms": 732,
+  "nods": 3,
+  "nods_that_stopped_agent": 0,
+  "repeats": 1,
+  "unanswered": 0
+ },
+ "calls": [
+  {
+   "id": "toothache",
+   "title": "Toothache, with a nod and a correction",
+   "ok": true,
+   "booked": [
+    "sharma 2026-12-23 18:00"
+   ],
+   "names": [
+    "Rafal Barma"
+   ],
+   "outcome": "booked",
+   "want": {
+    "booked": [
+     "sharma 2026-12-23 18:00"
+    ],
+    "outcome": "booked"
+   },
+   "seconds": 64.9,
+   "latencies_ms": [
+    848,
+    1730,
+    663,
+    2453,
+    882,
+    693,
+    683
+   ],
+   "stop_ms": [
+    725
+   ],
+   "nods": 1,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "नमस्ते मुझे दानत में बहुत दर्द है डॉक्टर को दिखाना है",
+     "at": 11.6
+    },
+    {
+     "who": "agent",
+     "text": "जी, डॉक्टर नेहा शर्मा, दाँतों की डॉक्टर। किस दिन और किस समय आना चाहेंगे?",
+     "at": 11.7
+    },
+    {
+     "who": "caller",
+     "text": "कल शाम को",
+     "at": 20.0
+    },
+    {
+     "who": "agent",
+     "text": "डॉक्टर नेहा शर्मा के पास कल शाम पाँच बजे या शाम सात बजे खाली है। कौन सा ठीक रहेगा?",
+     "at": 20.0
+    },
+    {
+     "who": "caller",
+     "text": "शाम साथ बजे करदी चिए",
+     "at": 29.4
+    },
+    {
+     "who": "agent",
+     "text": "कल शाम सात बजे का स्लॉट खाली है। मरीज़ का नाम बता दीजिए।",
+     "at": 29.4
+    },
+    {
+     "who": "caller",
+     "text": "मेरा नाम राफल बरमा है।",
+     "at": 38.1
+    },
+    {
+     "who": "agent",
+     "text": "तो राफल बरमा जी, कल यानी बुधवार तेईस दिसंबर शाम सात बजे, डॉक्टर नेहा शर्मा के साथ।",
+     "at": 38.1
+    },
+    {
+     "who": "caller",
+     "text": "नहीं नहीं छह बजे कर दीजिए",
+     "at": 42.1
+    },
+    {
+     "who": "agent",
+     "text": "तो राफल बरमा जी, कल यानी बुधवार तेईस दिसंबर शाम छह बजे, डॉक्टर नेहा शर्मा के साथ। कन्फर्म कर दूँ?",
+     "at": 42.1
+    },
+    {
+     "who": "caller",
+     "text": "हाँजी कन फर्म करदी छ ए",
+     "at": 52.7
+    },
+    {
+     "who": "agent",
+     "text": "हो गया! अपॉइंटमेंट कन्फर्म है, डिटेल मैंने मैसेज पर भेज दी है। और कोई मदद चाहिए?",
+     "at": 52.7
+    },
+    {
+     "who": "caller",
+     "text": "नहीं बस धन्यवाद",
+     "at": 61.9
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 61.9
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 770,
+    "latency_p95_ms": 2413,
+    "interruptions": 1,
+    "backchannels": 1,
+    "discarded_guesses": 2,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "fever-today",
+   "title": "Fever, earliest slot today, question in the middle",
+   "ok": true,
+   "booked": [
+    "rao 2026-12-22 10:30"
+   ],
+   "names": [
+    "Saresh Yadav"
+   ],
+   "outcome": "booked",
+   "want": {
+    "booked": [
+     "rao 2026-12-22 10:30"
+    ],
+    "outcome": "booked"
+   },
+   "seconds": 66.3,
+   "latencies_ms": [
+    1220,
+    991,
+    1868,
+    1769,
+    486,
+    522
+   ],
+   "stop_ms": [],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मुझे बुखार है आँज दौक्तर को दिखाना है",
+     "at": 10.6
+    },
+    {
+     "who": "agent",
+     "text": "डॉक्टर कविता राव के पास आज सुबह साढ़े दस बजे या दोपहर साढ़े बारह बजे खाली है। कौन सा ठीक रहेगा?",
+     "at": 10.6
+    },
+    {
+     "who": "caller",
+     "text": "डॉकटर की फीस कतनी है",
+     "at": 22.0
+    },
+    {
+     "who": "agent",
+     "text": "डॉक्टर कविता राव की फीस चार सौ रुपये है। डॉक्टर कविता राव के पास आज सुबह साढ़े दस बजे या दोपहर साढ़े बारह बजे खाली है। कौन सा ठीक रहेगा?",
+     "at": 22.0
+    },
+    {
+     "who": "caller",
+     "text": "पहला वाला ठीक है।",
+     "at": 36.7
+    },
+    {
+     "who": "agent",
+     "text": "आज सुबह साढ़े दस बजे का स्लॉट खाली है। मरीज़ का नाम बता दीजिए।",
+     "at": 36.7
+    },
+    {
+     "who": "caller",
+     "text": "सरेश यादव.",
+     "at": 44.5
+    },
+    {
+     "who": "agent",
+     "text": "तो सरेश यादव जी, आज यानी मंगलवार बाईस दिसंबर सुबह साढ़े दस बजे, डॉक्टर कविता राव के साथ। कन्फर्म कर दूँ?",
+     "at": 44.5
+    },
+    {
+     "who": "caller",
+     "text": "हाधी",
+     "at": 55.0
+    },
+    {
+     "who": "agent",
+     "text": "हो गया! अपॉइंटमेंट कन्फर्म है, डिटेल मैंने मैसेज पर भेज दी है। और कोई मदद चाहिए?",
+     "at": 55.0
+    },
+    {
+     "who": "caller",
+     "text": "नहीं धन्यवाद",
+     "at": 63.5
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 63.5
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 1098,
+    "latency_p95_ms": 1725,
+    "interruptions": 0,
+    "backchannels": 0,
+    "discarded_guesses": 0,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "reschedule",
+   "title": "Move an appointment",
+   "ok": false,
+   "booked": [
+    "sharma 2026-12-23 18:00"
+   ],
+   "names": [
+    "Rahul Verma"
+   ],
+   "outcome": "answered",
+   "want": {
+    "booked": [
+     "sharma 2026-12-24 11:00"
+    ],
+    "outcome": "rescheduled"
+   },
+   "seconds": 60.7,
+   "latencies_ms": [
+    885,
+    1642,
+    1546,
+    1840
+   ],
+   "stop_ms": [],
+   "nods": 1,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मेरा अपॉइंटमेंट बदलना है",
+     "at": 9.4
+    },
+    {
+     "who": "agent",
+     "text": "आपका अपॉइंटमेंट कल शाम छह बजे का है। इसे किस दिन और किस समय कर दूँ?",
+     "at": 9.4
+    },
+    {
+     "who": "caller",
+     "text": "परसोल सुबह 9 बजे.",
+     "at": 18.8
+    },
+    {
+     "who": "agent",
+     "text": "यह समय खाली नहीं है। डॉक्टर नेहा शर्मा के पास परसों सुबह दस बजे या सुबह साढ़े दस बजे खाली है। कौन सा ठीक रहेगा?",
+     "at": 18.8
+    },
+    {
+     "who": "caller",
+     "text": "हाँ जी.",
+     "at": 29.9
+    },
+    {
+     "who": "agent",
+     "text": "तो Rahul Verma जी, परसों यानी गुरुवार चौबीस दिसंबर सुबह दस बजे, डॉक्टर नेहा शर्मा के साथ। कन्फर्म कर दूँ?",
+     "at": 29.9
+    },
+    {
+     "who": "caller",
+     "text": "नहीं बात.",
+     "at": 42.0
+    },
+    {
+     "who": "agent",
+     "text": "ठीक है, नहीं किया। क्या बदलना है, दिन, समय या डॉक्टर? हेलो, क्या आप लाइन पर हैं? क्या बदलना है, दिन, समय या डॉक्टर?",
+     "at": 42.0
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 1583,
+    "latency_p95_ms": 1779,
+    "interruptions": 0,
+    "backchannels": 1,
+    "discarded_guesses": 1,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "cancel",
+   "title": "Cancel an appointment",
+   "ok": true,
+   "booked": [],
+   "names": [],
+   "outcome": "cancelled",
+   "want": {
+    "booked": [],
+    "outcome": "cancelled"
+   },
+   "seconds": 31.2,
+   "latencies_ms": [
+    1152,
+    2018,
+    507
+   ],
+   "stop_ms": [],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मुझ्े अपोंटमेंट कैंसल करना है",
+     "at": 10.1
+    },
+    {
+     "who": "agent",
+     "text": "परसों यानी गुरुवार चौबीस दिसंबर सुबह दस बजे, डॉक्टर कविता राव का अपॉइंटमेंट है। क्या इसे कैंसिल कर दूँ?",
+     "at": 10.1
+    },
+    {
+     "who": "caller",
+     "text": "हाँ, जी, कर दीजिए।",
+     "at": 22.3
+    },
+    {
+     "who": "agent",
+     "text": "ठीक है, अपॉइंटमेंट कैंसिल हो गया। और कोई मदद चाहिए?",
+     "at": 22.3
+    },
+    {
+     "who": "caller",
+     "text": "नहीं धन्यवाद",
+     "at": 28.4
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 28.4
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 1013,
+    "latency_p95_ms": 1879,
+    "interruptions": 0,
+    "backchannels": 0,
+    "discarded_guesses": 0,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "emergency",
+   "title": "Chest pain",
+   "ok": true,
+   "booked": [],
+   "names": [],
+   "outcome": "emergency",
+   "want": {
+    "booked": [],
+    "outcome": "emergency"
+   },
+   "seconds": 20.4,
+   "latencies_ms": [
+    780
+   ],
+   "stop_ms": [],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मेरे पापा के सीने में बहुत दर्द हो रहा है",
+     "at": 10.4
+    },
+    {
+     "who": "agent",
+     "text": "यह इमरजेंसी हो सकती है। कृपया तुरंत एक सौ बारह पर कॉल कीजिए या नज़दीकी अस्पताल जाइए। मैं आपको अभी स्टाफ से जोड़ रही हूँ।",
+     "at": 10.4
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 721,
+    "latency_p95_ms": 721,
+    "interruptions": 0,
+    "backchannels": 0,
+    "discarded_guesses": 0,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "human",
+   "title": "Asks for a person",
+   "ok": true,
+   "booked": [],
+   "names": [],
+   "outcome": "handoff",
+   "want": {
+    "booked": [],
+    "outcome": "handoff"
+   },
+   "seconds": 15.0,
+   "latencies_ms": [
+    944
+   ],
+   "stop_ms": [],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मझ े कसी इनसान से बात करनी है",
+     "at": 10.1
+    },
+    {
+     "who": "agent",
+     "text": "जी, मैं आपको अभी रिसेप्शन से जोड़ रही हूँ। कृपया लाइन पर रहिए।",
+     "at": 10.1
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 824,
+    "latency_p95_ms": 824,
+    "interruptions": 0,
+    "backchannels": 0,
+    "discarded_guesses": 0,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "english",
+   "title": "English caller, skin specialist",
+   "ok": true,
+   "booked": [
+    "mehta 2026-12-23 11:00"
+   ],
+   "names": [
+    "David Miller"
+   ],
+   "outcome": "booked",
+   "want": {
+    "booked": [
+     "mehta 2026-12-23 11:00"
+    ],
+    "outcome": "booked"
+   },
+   "seconds": 51.0,
+   "latencies_ms": [
+    4284,
+    1502,
+    2346,
+    1139,
+    870
+   ],
+   "stop_ms": [],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "हैलो, मैं वांट तो बोक एन अपोइंटेनेंट विद अ स्किन डॉक्टर",
+     "at": 13.8
+    },
+    {
+     "who": "agent",
+     "text": "जी, डॉक्टर अर्जुन मेहता, स्किन के डॉक्टर। किस दिन और किस समय आना चाहेंगे?",
+     "at": 13.8
+    },
+    {
+     "who": "caller",
+     "text": "Tomorrow at 11 in the morning, please.",
+     "at": 23.4
+    },
+    {
+     "who": "agent",
+     "text": "Tomorrow at eleven in the morning is available. May I have the patient's name?",
+     "at": 23.4
+    },
+    {
+     "who": "caller",
+     "text": "My name is David Miller.",
+     "at": 31.4
+    },
+    {
+     "who": "agent",
+     "text": "So, David Miller, tomorrow, Wednesday the twenty third at eleven in the morning, with Doctor Arjun Mehta. Shall I confirm it?",
+     "at": 31.4
+    },
+    {
+     "who": "caller",
+     "text": "Yes, please confirm it.",
+     "at": 41.1
+    },
+    {
+     "who": "agent",
+     "text": "Done! Your appointment is confirmed, and I have sent you the details by message. Is there anything else?",
+     "at": 41.1
+    },
+    {
+     "who": "caller",
+     "text": "No, thank you.",
+     "at": 49.2
+    },
+    {
+     "who": "agent",
+     "text": "Thank you, take care. Goodbye.",
+     "at": 49.2
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 1484,
+    "latency_p95_ms": 4206,
+    "interruptions": 0,
+    "backchannels": 0,
+    "discarded_guesses": 2,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "sunday",
+   "title": "Asks for a Sunday, talks over the answer",
+   "ok": true,
+   "booked": [
+    "mehta 2026-12-26 12:00"
+   ],
+   "names": [
+    "Inhan Khan"
+   ],
+   "outcome": "booked",
+   "want": {
+    "booked": [
+     "mehta 2026-12-26 12:00"
+    ],
+    "outcome": "booked"
+   },
+   "seconds": 56.3,
+   "latencies_ms": [
+    700,
+    1697,
+    1044,
+    2209,
+    1047,
+    559
+   ],
+   "stop_ms": [
+    744
+   ],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "डॉर महतासे मिलना आहे",
+     "at": 9.6
+    },
+    {
+     "who": "agent",
+     "text": "जी, डॉक्टर अर्जुन मेहता, स्किन के डॉक्टर। किस दिन और किस समय आना चाहेंगे?",
+     "at": 9.6
+    },
+    {
+     "who": "caller",
+     "text": "विवार को",
+     "at": 17.9
+    },
+    {
+     "who": "agent",
+     "text": "डॉक्टर अर्जुन मेहता के पास परसों शाम चार बजे या शाम छह बजे खाली है।",
+     "at": 17.9
+    },
+    {
+     "who": "caller",
+     "text": "अच्छा तो फिर शनिवार को दुपहर बारा बजे",
+     "at": 23.3
+    },
+    {
+     "who": "agent",
+     "text": "शनिवार छब्बीस दिसंबर दोपहर बारह बजे का स्लॉट खाली है। मरीज़ का नाम बता दीजिए।",
+     "at": 23.3
+    },
+    {
+     "who": "caller",
+     "text": "मेरा नाम इन्हान खान है.",
+     "at": 34.4
+    },
+    {
+     "who": "agent",
+     "text": "तो इन्हान खान जी, शनिवार छब्बीस दिसंबर दोपहर बारह बजे, डॉक्टर अर्जुन मेहता के साथ। कन्फर्म कर दूँ?",
+     "at": 34.4
+    },
+    {
+     "who": "caller",
+     "text": "हाँ दी।",
+     "at": 45.0
+    },
+    {
+     "who": "agent",
+     "text": "हो गया! अपॉइंटमेंट कन्फर्म है, डिटेल मैंने मैसेज पर भेज दी है। और कोई मदद चाहिए?",
+     "at": 45.0
+    },
+    {
+     "who": "caller",
+     "text": "नहीं धन्यवाद",
+     "at": 53.5
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 53.5
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 966,
+    "latency_p95_ms": 2126,
+    "interruptions": 1,
+    "backchannels": 0,
+    "discarded_guesses": 0,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "questions",
+   "title": "Only questions",
+   "ok": true,
+   "booked": [],
+   "names": [],
+   "outcome": "answered",
+   "want": {
+    "booked": [],
+    "outcome": "answered"
+   },
+   "seconds": 29.1,
+   "latencies_ms": [
+    706,
+    1581,
+    459
+   ],
+   "stop_ms": [],
+   "nods": 1,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 0,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "कलिनिक कितने बजे तक खुल आहे",
+     "at": 9.5
+    },
+    {
+     "who": "agent",
+     "text": "जी, डॉक्टर नेहा शर्मा, दाँतों की डॉक्टर। किस दिन और किस समय आना चाहेंगे?",
+     "at": 9.5
+    },
+    {
+     "who": "caller",
+     "text": "पारकिंग है कया",
+     "at": 17.9
+    },
+    {
+     "who": "agent",
+     "text": "जी हाँ, बेसमेंट में मरीज़ों के लिए पार्किंग फ्री है। किस दिन और किस समय आना चाहेंगे?",
+     "at": 17.9
+    },
+    {
+     "who": "caller",
+     "text": "नहीं धन्यवाद",
+     "at": 26.3
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 26.3
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 604,
+    "latency_p95_ms": 1541,
+    "interruptions": 0,
+    "backchannels": 1,
+    "discarded_guesses": 1,
+    "speech_errors": 0
+   }
+  },
+  {
+   "id": "checkup",
+   "title": "Sugar check-up next week",
+   "ok": true,
+   "booked": [
+    "rao 2026-12-28 18:00"
+   ],
+   "names": [
+    "Anek Mar"
+   ],
+   "outcome": "booked",
+   "want": {
+    "booked": [
+     "rao 2026-12-28 18:00"
+    ],
+    "outcome": "booked"
+   },
+   "seconds": 59.6,
+   "latencies_ms": [
+    851,
+    1695,
+    1922,
+    1349,
+    874,
+    465,
+    1920
+   ],
+   "stop_ms": [
+    732
+   ],
+   "nods": 0,
+   "nods_that_stopped_agent": 0,
+   "unanswered": 0,
+   "repeats": 1,
+   "turns": [
+    {
+     "who": "agent",
+     "text": "नमस्ते, संजीवनी क्लिनिक। मैं आशा, यहाँ की ए आई असिस्टेंट। बताइए, क्या मदद करूँ?",
+     "at": 0.0
+    },
+    {
+     "who": "caller",
+     "text": "मुझे शुगर चेक करवाना है",
+     "at": 9.5
+    },
+    {
+     "who": "agent",
+     "text": "जी, डॉक्टर कविता राव, जनरल फिज़िशियन। किस दिन और किस समय आना चाहेंगे?",
+     "at": 9.5
+    },
+    {
+     "who": "caller",
+     "text": "सोम बार सुबह दस बजे.",
+     "at": 19.1
+    },
+    {
+     "who": "agent",
+     "text": "जी। किस दिन आना चाहेंगे?",
+     "at": 19.1
+    },
+    {
+     "who": "caller",
+     "text": "सोमवार सुबह 10 बजे.",
+     "at": 25.2
+    },
+    {
+     "who": "agent",
+     "text": "सोमवार अट्ठाईस दिसंबर सुबह दस बजे का स्लॉट खाली है। मरीज़ का नाम बता दीजिए।",
+     "at": 25.2
+    },
+    {
+     "who": "caller",
+     "text": "अनेक मार",
+     "at": 34.0
+    },
+    {
+     "who": "agent",
+     "text": "तो अनेक मार जी, सोमवार अट्ठाईस दिसंबर सुबह दस बजे, डॉक्टर कविता राव के साथ।",
+     "at": 34.0
+    },
+    {
+     "who": "caller",
+     "text": "नहीं शाम कुछै बजे",
+     "at": 37.9
+    },
+    {
+     "who": "agent",
+     "text": "तो अनेक मार जी, सोमवार अट्ठाईस दिसंबर शाम छह बजे, डॉक्टर कविता राव के साथ। कन्फर्म कर दूँ?",
+     "at": 37.9
+    },
+    {
+     "who": "caller",
+     "text": "ठीक है कान फर्म",
+     "at": 47.3
+    },
+    {
+     "who": "agent",
+     "text": "हो गया! अपॉइंटमेंट कन्फर्म है, डिटेल मैंने मैसेज पर भेज दी है। और कोई मदद चाहिए?",
+     "at": 47.3
+    },
+    {
+     "who": "caller",
+     "text": "नहीं बस.",
+     "at": 56.8
+    },
+    {
+     "who": "agent",
+     "text": "धन्यवाद, अपना ध्यान रखिए। नमस्ते।",
+     "at": 56.8
+    }
+   ],
+   "server_metrics": {
+    "latency_p50_ms": 1406,
+    "latency_p95_ms": 1901,
+    "interruptions": 1,
+    "backchannels": 0,
+    "discarded_guesses": 2,
+    "speech_errors": 0
+   }
+  }
+ ]
+}

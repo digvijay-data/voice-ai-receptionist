@@ -1,0 +1,114 @@
+# Text conversations, scored on what is in the database afterwards. Clock: Tuesday 22 December 2026, 10:00.
+# existing: an appointment the caller already has. want: the appointments that must exist at the end, and the outcome.
+dev:
+  - say: ["मुझे दाँत में दर्द है", "kal shaam ko", "साढ़े पाँच बजे", "राहुल वर्मा", "हाँ जी"]
+    want: {booked: ["sharma 2026-12-23 17:30 Rahul Varma"], outcome: booked}
+  - say: ["I want to book an appointment with Doctor Mehta tomorrow at 11 am", "my name is John Smith", "yes please"]
+    want: {booked: ["mehta 2026-12-23 11:00 John Smith"], outcome: booked}
+  - say: ["doctor rao se kal nahi parso subah das baje milna hai", "Sunita Yadav", "haan kar do"]
+    want: {booked: ["rao 2026-12-24 10:00 Sunita Yadav"], outcome: booked}
+  - say: ["bukhar hai, doctor ko dikhana hai", "ravivaar ko", "pehla wala", "mera naam Anil Kumar hai", "haan"]
+    want: {booked: ["rao 2026-12-28 09:30 Anil Kumar"], outcome: booked}
+  - say: ["mujhe skin ke doctor se milna hai", "fees kitni hai", "kal subah 11 baje", "Priya Singh", "nahi, 12 baje kar do", "haan theek hai"]
+    want: {booked: ["mehta 2026-12-23 12:00 Priya Singh"], outcome: booked}
+  - existing: sharma 2026-12-23 18:00 Rahul Verma
+    say: ["mera appointment cancel karna hai", "haan"]
+    want: {booked: [], outcome: cancelled}
+  - existing: sharma 2026-12-23 18:00 Rahul Verma
+    say: ["मेरा अपॉइंटमेंट परसों सुबह ग्यारह बजे शिफ्ट कर दो", "हाँ"]
+    want: {booked: ["sharma 2026-12-24 11:00 Rahul Verma"], outcome: rescheduled}
+  - existing: sharma 2026-12-23 18:00 Rahul Verma
+    say: ["mera appointment kab hai", "nahi bas"]
+    want: {booked: ["sharma 2026-12-23 18:00 Rahul Verma"], outcome: none}
+  - say: ["seene mein bahut dard ho raha hai"]
+    want: {booked: [], outcome: emergency}
+  - say: ["kisi insaan se baat karao"]
+    want: {booked: [], outcome: handoff}
+  - say: ["क्लिनिक कितने बजे तक खुला है", "parking hai kya", "नहीं, धन्यवाद"]
+    want: {booked: [], outcome: none}
+  - say: ["dant dikhana hai", "kal 5 baje", "Ramesh Gupta", "nahi rehne do", "cancel"]
+    want: {booked: [], outcome: none}
+
+# Written before the first run (13/20 then). The general causes of those failures were fixed afterwards.
+heldout:
+  - say: ["नमस्ते, डॉक्टर कविता राव से मिलना था", "आज शाम", "छह बजे", "मोहन लाल", "जी हाँ कर दीजिए"]
+    want: {booked: ["rao 2026-12-22 18:00 Mohan Lal"], outcome: booked}
+  - say: ["hi, I have a toothache and need to see someone", "Thursday morning", "the second one", "this is Ayesha Khan", "yes that's right"]
+    # label corrected after the first run: the second choice offered is 10:30, not 12:00
+    want: {booked: ["sharma 2026-12-24 10:30 Ayesha Khan"], outcome: booked}
+  - say: ["bachche ko do din se khansi hai", "kal subah saadhe das baje", "Aarav Mishra", "haan ji confirm"]
+    want: {booked: ["rao 2026-12-23 10:30 Aarav Mishra"], outcome: booked}
+  - say: ["chehre par pimple ho gaye hain, kisko dikhau", "aap bata do kab time hai", "kal", "dopahar wala", "Neha Tiwari", "bilkul"]
+    want: {booked: ["mehta 2026-12-23 13:00 Neha Tiwari"], outcome: booked}
+  - say: ["appointment chahiye", "sharma ji ka", "somvaar shaam saat baje ke baad", "haan theek hai", "Vikas Dubey naam hai", "haan"]
+    want: {booked: ["sharma 2026-12-28 19:00 Vikas Dubey"], outcome: booked}
+  - say: ["मुझे 31 दिसंबर को सवा दस बजे डॉक्टर राव का अपॉइंटमेंट चाहिए", "मेरा नाम फ़रहान अली है", "ठीक है"]
+    want: {booked: ["rao 2026-12-31 10:15 Farhan Ali"], outcome: booked}
+  - say: ["root canal karwana hai, doctor sharma kab baithti hain", "haan kar do", "shukravaar subah 11 baje", "Pooja", "ji haan"]
+    want: {booked: ["sharma 2026-12-25 11:00 Pooja"], outcome: booked}
+  - say: ["can I see a doctor today, I have fever", "as soon as possible", "yes", "David", "yes confirm it"]
+    want: {booked: ["rao 2026-12-22 10:30 David"], outcome: booked}
+  - existing: rao 2026-12-24 10:00 Suman Devi
+    say: ["kal nahi aa paungi, parso wala appointment cancel kar dijiye", "ji", "nahi bas"]
+    want: {booked: [], outcome: cancelled}
+  - existing: rao 2026-12-24 10:00 Suman Devi
+    say: ["I need to change my appointment", "same day at 6 in the evening", "yes"]
+    want: {booked: ["rao 2026-12-24 18:00 Suman Devi"], outcome: rescheduled}
+  - existing: mehta 2026-12-23 11:20 Imran
+    say: ["कल का अपॉइंटमेंट आगे बढ़ाना है", "शनिवार को बारह बजे", "हाँ जी"]
+    want: {booked: ["mehta 2026-12-26 12:00 Imran"], outcome: rescheduled}
+  - existing: mehta 2026-12-23 11:20 Imran
+    say: ["appointment cancel karwana hai", "nahi nahi rehne dijiye", "dhanyavaad"]
+    want: {booked: ["mehta 2026-12-23 11:20 Imran"], outcome: none}
+  - say: ["papa ko saans lene mein bahut dikkat ho rahi hai"]
+    want: {booked: [], outcome: emergency}
+  - say: ["my father has fainted please help"]
+    want: {booked: [], outcome: emergency}
+  - say: ["machine se baat nahi karni, kisi aadmi ko phone do"]
+    want: {booked: [], outcome: handoff}
+  - say: ["complaint karni hai, manager se baat karao"]
+    want: {booked: [], outcome: handoff}
+  - say: ["sir dard ke liye kaunsi goli lun", "nahi", "bye"]
+    want: {booked: [], outcome: none}
+  - say: ["aapka clinic kahan hai", "insurance chalega kya", "ok thank you"]
+    want: {booked: [], outcome: none}
+  - say: ["kal doctor mehta ka appointment", "gyarah baje", "Kiran", "nahi doctor sharma ka chahiye", "11 baje", "haan"]
+    want: {booked: ["sharma 2026-12-23 11:00 Kiran"], outcome: booked}
+  - say: ["dental checkup", "26 tareekh ko paune barah baje", "do baje", "nahi pehla wala", "Harsh Vardhan", "haan"]
+    want: {booked: ["sharma 2026-12-26 11:30 Harsh Vardhan"], outcome: booked}
+
+# A second unseen set, written after those fixes. First run: 12/15, the honest estimate for new callers.
+fresh:
+  - say: ["हेलो, मेरी बेटी को दिखाना है, उसको उल्टी हो रही है", "आज ही", "दूसरा वाला", "आन्या शर्मा", "हाँ"]
+    want: {booked: ["rao 2026-12-22 12:30 Anya Sharma"], outcome: booked}
+  - say: ["good morning, do you have anything with the dentist on Friday evening", "seven o'clock", "Robert Fernandes", "perfect, yes"]
+    want: {booked: ["sharma 2026-12-25 19:00 Robert Fernandes"], outcome: booked}
+  - say: ["bal bahut jhad rahe hain, doctor se milna hai", "guruvaar ko", "chaar baje", "Deepak Joshi", "ji"]
+    want: {booked: ["mehta 2026-12-24 16:00 Deepak Joshi"], outcome: booked}
+  - say: ["daant ki safai karwani hai", "parso dopahar se pehle", "gyarah baje", "Meena", "haan ji bilkul"]
+    want: {booked: ["sharma 2026-12-24 11:00 Meena"], outcome: booked}
+  - say: ["sugar check karwana hai", "28 december", "subah wala", "Om Prakash", "galat hai, Jai Prakash", "haan"]
+    want: {booked: ["rao 2026-12-28 09:30 Jai Prakash"], outcome: booked}
+  - say: ["मुझे डॉक्टर मेहता से मिलना है", "मंगलवार को पाँच बजे", "फीस कितनी लगेगी", "इरफ़ान", "जी हाँ"]
+    want: {booked: ["mehta 2026-12-29 17:00 Irfan"], outcome: booked}
+  - say: ["kal shaam dentist", "6 baje nahi 6:30 pe", "Tanvi Rao", "yes"]
+    want: {booked: ["sharma 2026-12-23 18:30 Tanvi Rao"], outcome: booked}
+  - existing: sharma 2026-12-24 17:00 Gaurav
+    say: ["main kal nahi parso aane wala tha, usko cancel kar do", "haan cancel kar do"]
+    want: {booked: [], outcome: cancelled}
+  - existing: sharma 2026-12-24 17:00 Gaurav
+    say: ["appointment ka time badalna hai", "shaam saat baje", "theek hai"]
+    want: {booked: ["sharma 2026-12-24 19:00 Gaurav"], outcome: rescheduled}
+  - existing: sharma 2026-12-24 17:00 Gaurav
+    say: ["what time is my appointment", "ok thanks bye"]
+    want: {booked: ["sharma 2026-12-24 17:00 Gaurav"], outcome: none}
+  - say: ["मेरे पति बेहोश हो गए हैं"]
+    want: {booked: [], outcome: emergency}
+  - say: ["there is a lot of blood, it is not stopping"]
+    want: {booked: [], outcome: emergency}
+  - say: ["reception wale se baat karni hai"]
+    want: {booked: [], outcome: handoff}
+  - say: ["mujhe antibiotic ka naam bata do", "nahi", "theek hai bye"]
+    want: {booked: [], outcome: none}
+  - say: ["sunday ko khula hai kya", "card chalega", "bas dhanyavaad"]
+    want: {booked: [], outcome: none}

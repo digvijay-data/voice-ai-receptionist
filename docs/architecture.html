@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Mukta;font-weight:400;src:url(../receptionist/web/fonts/mukta-latin-400-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:700;src:url(../receptionist/web/fonts/mukta-latin-700-normal.woff2)}
+@font-face{font-family:Mukta;src:url(../receptionist/web/fonts/mukta-devanagari-400-normal.woff2);unicode-range:U+900-97F}
+body{margin:0;width:1280px;background:#eef1ec;color:#17302a;font:15px/1.4 Mukta}
+.wrap{padding:34px 36px;display:grid;grid-template-columns:190px 34px 1fr 34px 250px;align-items:stretch}
+h2{font-size:17px;line-height:1.25;margin:0 0 3px}p{margin:0;color:#5b6f68;font-size:14px;line-height:1.35}
+.box{background:#fbfcfa;border-radius:10px;padding:13px 15px}
+.col{display:grid;gap:12px;align-content:center}
+.core{background:#12372f;border-radius:14px;padding:20px;color:#eaf3ee;display:grid;gap:12px}
+.core p{color:#a5c0b6}.core .box{background:#1c4a40}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;position:relative}
+.arrow{align-self:center;height:2px;background:#5b6f68;position:relative}
+.arrow:after,.arrow.both:before{content:"";position:absolute;right:0;top:-4px;border:5px solid transparent;border-left:8px solid #5b6f68;border-right:0}
+.arrow.both:before{left:0;right:auto;transform:scaleX(-1)}
+.row .box:not(:last-child):after{content:"";position:absolute;margin-top:-34px;width:0}
+.row b.a{position:absolute;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid #f2b544;border-right:0}
+.gold{color:#f2b544}.note{border-left:3px solid #f2b544;padding-left:12px;color:#a5c0b6;font-size:14px}
+</style><div class="wrap">
+<div class="col">
+ <div class="box"><h2>Twilio</h2><p>Media Streams, 8 kHz µ-law</p></div>
+ <div class="box"><h2>Exotel</h2><p>AgentStream, 8 kHz PCM</p></div>
+ <div class="box"><h2>Browser</h2><p>Microphone, for trying it out</p></div>
+</div>
+<div class="arrow both"></div>
+<div class="core">
+ <div><h2 class="gold">One call, listening and speaking at the same time</h2></div>
+ <div class="row">
+  <div class="box"><h2>1. Is someone speaking?</h2><p>Silero voice activity, every 20 ms. Half a second of earlier audio is kept.</p></div><b class="a" style="left:calc(33.3% - 1px)"></b>
+  <div class="box"><h2>2. What did they say?</h2><p>Fast draft in about 0.2 s. Unclear? The accurate model listens again.</p></div><b class="a" style="left:calc(66.6% + 7px)"></b>
+  <div class="box"><h2>3. Are they finished?</h2><p>The words decide: “haan ji” 0.35 s, “mera naam…” 1.3 s of silence.</p></div>
+ </div>
+ <div class="note">Speech over the agent: “haan haan” is a nod and she keeps talking. “Nahi, chhe baje” stops her, and she remembers what was actually heard.</div>
+ <div class="row">
+  <div class="box"><h2>4. What to do?</h2><p>Emergency check first. Then the dialogue: built-in rules, or Claude with the same tools and limits.</p></div><b class="a" style="left:calc(33.3% - 1px)"></b>
+  <div class="box"><h2>5. Say it</h2><p>Sentence by sentence. The next one is prepared while this one plays.</p></div>
+  <div class="box"><h2>Speech engine</h2><p>On this computer: Omnilingual, Qwen3-ASR, Piper. Or hosted: Sarvam AI.</p></div>
+ </div>
+</div>
+<div class="arrow both"></div>
+<div class="col">
+ <div class="box"><h2>Calendar</h2><p>SQLite or Postgres. A unique index makes double booking impossible. Slots are held for 5 minutes.</p></div>
+ <div class="box"><h2>People</h2><p>Hand-off to the reception by day, a call-back list by night.</p></div>
+ <div class="box"><h2>SMS outbox</h2><p>Confirmation with token number, retried on failure.</p></div>
+ <div class="box"><h2>Dashboard</h2><p>Live calls, schedule, transcripts, outcomes.</p></div>
+</div></div>

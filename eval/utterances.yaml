@@ -1,0 +1,33 @@
+# What callers say, the point in the call where they say it, and what must be understood. Spoken by two voices.
+- {say: "कल शाम को", expect: day, want: {day: 2026-12-23, part: shaam}}
+- {say: "परसों सुबह ग्यारह बजे", expect: day, want: {day: 2026-12-24, at: "11:00"}}
+- {say: "सोमवार को दोपहर में", expect: day, want: {day: 2026-12-28, part: dopahar}}
+- {say: "आज शाम सात बजे", expect: day, want: {day: 2026-12-22, at: "19:00"}}
+- {say: "शनिवार सुबह दस बजे", expect: day, want: {day: 2026-12-26, at: "10:00"}}
+- {say: "कल नहीं, परसों शाम को", expect: day, want: {day: 2026-12-24, part: shaam}}
+- {say: "साढ़े पाँच बजे कर दीजिए", expect: slot, want: {at: "17:30"}}
+- {say: "शाम सात बजे वाला", expect: slot, want: {at: "19:00"}}
+- {say: "सवा छह बजे", expect: slot, want: {at: "18:15"}}
+- {say: "पाँच बजे नहीं, छह बजे", expect: slot, want: {at: "18:00"}}
+- {say: "पहला वाला ठीक है", expect: slot, want: {choice: 0}}
+- {say: "दूसरा वाला कर दीजिए", expect: slot, want: {choice: 1}}
+- {say: "हाँ जी", expect: confirm, want: {"yes": true}}
+- {say: "हाँ जी, कन्फर्म कर दीजिए", expect: confirm, want: {"yes": true}}
+- {say: "नहीं, रहने दीजिए", expect: confirm, want: {"no": true}}
+- {say: "ठीक है, कर दीजिए", expect: confirm, want: {"yes": true}}
+- {say: "मुझे दाँत में बहुत दर्द है", want: {doctor: sharma}}
+- {say: "मुझे बुखार है, डॉक्टर को दिखाना है", want: {doctor: rao, intent: book}}
+- {say: "चेहरे पर मुहाँसे हो गए हैं", want: {doctor: mehta}}
+- {say: "डॉक्टर राव से अपॉइंटमेंट चाहिए", want: {doctor: rao, intent: book}}
+- {say: "डॉक्टर मेहता से मिलना है", want: {doctor: mehta, intent: book}}
+- {say: "मुझे अपॉइंटमेंट कैंसिल करना है", want: {intent: cancel}}
+- {say: "मेरा अपॉइंटमेंट बदलना है", want: {intent: reschedule}}
+- {say: "मेरा अपॉइंटमेंट कब है", want: {intent: lookup}}
+- {say: "डॉक्टर की फीस कितनी है", want: {faq: fees}}
+- {say: "क्लिनिक कितने बजे तक खुला है", want: {faq: timings}}
+- {say: "पार्किंग है क्या", want: {faq: parking}}
+- {say: "किसी इंसान से बात कराइए", want: {intent: human}}
+- {say: "सीने में बहुत दर्द हो रहा है", want: {intent: emergency}}
+- {say: "साँस नहीं आ रही है", want: {intent: emergency}}
+- {say: "फिर से बोलिए", expect: slot, want: {intent: repeat}}
+- {say: "नहीं, बस, धन्यवाद", expect: more, want: {"no": true}}

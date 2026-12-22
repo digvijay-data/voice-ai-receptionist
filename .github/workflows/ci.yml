@@ -1,0 +1,35 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { python: ["3.12", "3.13"] }
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:test@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ matrix.python }}", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e ".[dev,postgres]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: python -m eval.conversations
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t receptionist .
+      # The hosted-speech setting starts without the 1.5 GB of local models.
+      - run: |
+          docker run -d --name app -p 8000:8000 -e SPEECH=sarvam -e SARVAM_API_KEY=unused receptionist
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS localhost:8000/health

@@ -1,0 +1,62 @@
+# Everything clinic-specific lives here. Onboarding a new clinic means editing this one file.
+name: {hi: "संजीवनी क्लिनिक", en: "Sanjeevani Clinic"}
+assistant: {hi: "आशा", en: "Asha"}
+city: Lucknow
+timezone: Asia/Kolkata
+closed_weekdays: [6]          # Monday = 0, Sunday = 6
+holidays: ["2027-01-26", "2027-03-22", "2027-08-15"]
+booking_window_days: 30
+reception_hours: "09:00-20:30" # outside these hours a hand-off becomes a call-back request
+handoff_number: "+915550100200" # fictional
+
+doctors:
+  - id: sharma
+    name: {hi: "डॉक्टर नेहा शर्मा", en: "Doctor Neha Sharma"}
+    aliases: [sharma, neha, शर्मा, शर्मा जी, नेहा]
+    specialty: {hi: "दाँतों की डॉक्टर", en: "dentist"}
+    symptoms: [dant, dental, cavity, rootcanal, braces, masude, scaling]
+    fee: 500
+    slot_minutes: 30
+    sessions: {default: ["10:00-13:00", "17:00-20:00"], 5: ["10:00-14:00"]}
+  - id: mehta
+    name: {hi: "डॉक्टर अर्जुन मेहता", en: "Doctor Arjun Mehta"}
+    aliases: [mehta, arjun, mehata, मेहता, मेहत, महता, अर्जुन]
+    specialty: {hi: "स्किन के डॉक्टर", en: "skin specialist"}
+    symptoms: [skin, pimple, hairfall, khujli, daag, allergy]
+    fee: 700
+    slot_minutes: 20
+    sessions: {default: ["11:00-14:00"], 1: ["16:00-19:00"], 3: ["16:00-19:00"]}
+  - id: rao
+    name: {hi: "डॉक्टर कविता राव", en: "Doctor Kavita Rao"}
+    aliases: [rao, kavita, राव, राज, राब, कविता]
+    specialty: {hi: "जनरल फिज़िशियन", en: "general physician"}
+    symptoms: [bukhar, khansi, jukam, petdard, sardard, sugar, bp, checkup, kamzori, ulti, dard]
+    fee: 400
+    slot_minutes: 15
+    sessions: {default: ["09:30-13:00", "17:30-20:00"]}
+
+faqs:
+  - id: timings
+    any: [timing, khula, band, open, close]
+    hi: "क्लिनिक सोमवार से शनिवार, सुबह साढ़े नौ बजे से रात आठ बजे तक खुला रहता है। रविवार को बंद रहता है।"
+    en: "The clinic is open Monday to Saturday, nine thirty in the morning to eight at night. We are closed on Sunday."
+  - id: address
+    any: [address, kahan, location, landmark, pahunchna]
+    hi: "क्लिनिक गोमती नगर, विभूति खंड में है, मेट्रो स्टेशन के पास। लोकेशन मैं मैसेज पर भी भेज दूँगी।"
+    en: "We are in Vibhuti Khand, Gomti Nagar, close to the metro station. I will also send you the location by message."
+  - id: parking
+    any: [parking, gaadi]
+    hi: "जी हाँ, बेसमेंट में मरीज़ों के लिए पार्किंग फ्री है।"
+    en: "Yes, basement parking is free for patients."
+  - id: payment
+    any: [upi, card, cash, payment, gpay, paytm]
+    hi: "आप यूपीआई, कार्ड या कैश, किसी से भी पेमेंट कर सकते हैं।"
+    en: "You can pay by U P I, card or cash."
+  - id: insurance
+    any: [insurance, cashless, mediclaim, ayushman]
+    hi: "ओपीडी में कैशलेस नहीं है, पर हम पक्का बिल देते हैं जिससे आप क्लेम कर सकते हैं।"
+    en: "Consultations are not cashless, but we give a proper bill that you can use for your claim."
+  - id: reports
+    any: [report, xray, prescription, lana]
+    hi: "अपनी पुरानी रिपोर्ट और दवाइयों की पर्ची साथ ले आइए, और दस मिनट पहले पहुँच जाइए।"
+    en: "Please bring your old reports and prescriptions, and reach ten minutes early."
