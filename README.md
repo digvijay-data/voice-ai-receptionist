@@ -40,8 +40,10 @@ not follow Hinglish, and most of them wait too long after you speak and stop tal
 | Feels like a conversation | Starts working on the answer during your first short pause. Waits longer after *"mera naam…"* than after *"haan ji"* |
 | Can be interrupted | *"Nahi nahi, chhe baje"* stops her mid-sentence. *"Haan haan"* and *"achha"* do not |
 | Never books wrongly | Slots come only from the database. Every booking is read back and needs a yes. A database index makes double booking impossible |
-| Safe for a clinic | Chest pain, breathing trouble and similar go to 112 and staff before anything else. If the caller has severe pain and the place was not clear, she asks. Never suggests a medicine |
-| Private | Only the caller's own number can see, move or cancel an appointment. Dashboard masks numbers in the call list |
+| Safe for a clinic | Chest pain, breathing trouble, stroke, seizures, poisoning and similar go to 112 and staff before anything else. If the caller has severe pain and the place was not clear, she asks. Never suggests a medicine |
+| Fewer no-shows | An SMS reminder goes out the day before, once, and never at night |
+| Never a dead line | When all lines are busy the call rings the reception, and the caller is noted for a call-back. Calls have a time limit |
+| Private | Only the caller's own number can see, move or cancel an appointment. Transcripts, names and numbers are deleted after 90 days (you choose). Dashboard masks numbers in the call list |
 | A person when it matters | Transfers during reception hours, and notes a call-back at night |
 | Honest | Says that she is an AI in her first sentence |
 
@@ -106,7 +108,8 @@ For comparison, a [2026 study](https://arxiv.org/abs/2611.19118) that also measu
 What went wrong in the two failed calls: *"chhe baje"* was heard as *"kuchh hai baje"* and she booked the first evening
 slot. She now asks for the hour again instead of guessing. In the other, *"gyarah"* was heard as *"nau"*, and the call
 ended without a change to the calendar. Earlier runs, before fixes, were worse (8 of 10).
-A few small fixes came after these runs and were checked with single calls and the tests, not with a third full run.
+The fixes that came after these runs, and the later additions (more emergencies, reminders, the limit on parallel calls), were
+checked with single calls and the tests, not with a third full run.
 Results: [run 1](eval/results/calls.json), which has the recordings, and [run 2](eval/results/calls_2.json).
 
 ### Understanding through phone noise

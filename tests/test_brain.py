@@ -6,7 +6,8 @@ import pytest
 
 from eval.conversations import evaluate
 from receptionist.brain import RulesBrain
-from receptionist.store import Appointment, Callback, Message
+from receptionist.config import load_clinic
+from receptionist.store import Appointment, Callback, Message, Store
 
 from .conftest import NOW, PHONE
 
@@ -124,3 +125,74 @@ def test_silence_is_noticed_and_ends_the_call_in_the_end(brain):
     assert not brain.silence().end
     assert not brain.silence().end
     assert brain.silence().end
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "papa ko stroke aaya hai", "पापा को लकवा मार गया है", "bachche ko daura pad raha hai", "my son is having a seizure",
+        "usne zeher kha liya", "मुझे आत्महत्या के ख्याल आ रहे हैं",
+    ],
+)  # fmt: skip
+def test_more_emergencies(brain, line):
+    reply = brain.respond(line)
+    assert reply.handoff and reply.action == "emergency"
+
+
+def test_another_clinic_needs_only_its_own_file(tmp_path, clock):
+    """Nothing about the demo clinic may be left in the code: not its address, its doctors or its booking window."""
+    file = tmp_path / "eyes.yaml"
+    file.write_text(
+        """
+name: {hi: "ज्योति नेत्रालय", en: "Jyoti Eye Care"}
+assistant: {hi: "मीरा", en: "Meera"}
+city: Indore
+timezone: Asia/Kolkata
+closed_weekdays: [6]
+holidays: []
+booking_window_days: 14
+reception_hours: "09:00-18:00"
+handoff_number: "+915550100300"
+address_sms: "12 Palasia Square, Indore"
+doctors:
+  - id: iyer
+    name: {hi: "डॉक्टर सुरेश अय्यर", en: "Doctor Suresh Iyer"}
+    aliases: [iyer, अय्यर]
+    specialty: {hi: "आँखों के डॉक्टर", en: "eye specialist"}
+    symptoms: [आँख, आँखें, aankh, eye, eyes, chashma, चश्मा]
+    gender: m
+    fee: 600
+    slot_minutes: 20
+    sessions: {default: ["10:00-13:00"]}
+  - id: bose
+    name: {hi: "डॉक्टर रीना बोस", en: "Doctor Reena Bose"}
+    aliases: [bose, बोस]
+    specialty: {hi: "हड्डियों की डॉक्टर", en: "bone specialist"}
+    symptoms: [घुटना, घुटने, ghutna, knee]
+    fee: 800
+    slot_minutes: 20
+    sessions: {default: ["15:00-18:00"]}
+faqs:
+  - {id: address, any: [address, kahan], hi: "हम पलासिया चौराहे पर हैं।", en: "We are at Palasia Square."}
+""",
+        encoding="utf-8",
+    )
+    clinic = load_clinic(file)
+    store = Store("sqlite://", clinic)
+
+    def fresh():
+        b = RulesBrain(clinic, store, "c", PHONE, clock)
+        assert "ज्योति नेत्रालय" in b.greeting().text
+        return b
+
+    for line, doctor in (("आँख में जलन है", "iyer"), ("chashma banwana hai", "iyer"), ("घुटने में दर्द है", "bose"), ("knee pain", "bose")):
+        b = fresh()
+        b.respond(line)
+        assert b.s.doctor == doctor, line
+    assert "बैठते हैं" in fresh().respond("doctor iyer kab baithte hain").text
+    assert "बैठती हैं" in fresh().respond("doctor bose kab baithti hain").text
+    fresh().respond("clinic kahan hai")
+    assert [m.body for m in store.all(Message, Message.id)] == ["Jyoti Eye Care: 12 Palasia Square, Indore"]
+    b = fresh()
+    b.respond("aankh dikhani hai")
+    assert "चौदह दिन" in b.respond("25 january ko").text

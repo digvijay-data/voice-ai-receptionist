@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Index, Integer, String, create_engine, delete, select, text
+from sqlalchemy import JSON, DateTime, Float, ForeignKey, Index, Integer, String, create_engine, delete, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -78,6 +78,14 @@ class Message(Base):
     body: Mapped[str] = mapped_column(String(600))
     status: Mapped[str] = mapped_column(String(12), default="queued")
     attempts: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class Reminder(Base):
+    """One row per appointment that has been reminded, so a restart never sends a second SMS."""
+
+    __tablename__ = "reminders"
+    appointment_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
     created_at: Mapped[datetime] = mapped_column(DateTime)
 
 
@@ -192,6 +200,51 @@ class Store:
                     .order_by(Appointment.start)
                 )
             )
+
+    # ---------------------------------------------------------- housekeeping
+
+    def due_reminders(self, now: datetime, hours: int) -> list[Appointment]:
+        """Booked appointments inside the window that nobody was reminded of yet. A visit booked inside the window
+        is left out: that patient has just had the confirmation."""
+        now = now.replace(tzinfo=None)
+        window = timedelta(hours=hours)
+        with self.session() as s:
+            rows = s.scalars(
+                select(Appointment).where(
+                    Appointment.status == "booked",
+                    Appointment.phone != "",
+                    Appointment.start > now + timedelta(hours=1),
+                    Appointment.start <= now + window,
+                    Appointment.id.not_in(select(Reminder.appointment_id)),
+                )
+            )
+            return [a for a in rows if a.created_at < a.start - window]
+
+    def remind(self, appointment: Appointment, body: str, now: datetime) -> bool:
+        """Queue the SMS and note it in one transaction. False if another process was faster."""
+        now = now.replace(tzinfo=None)
+        with self.session() as s:
+            s.add(Reminder(appointment_id=appointment.id, created_at=now))
+            s.add(Message(phone=appointment.phone, body=body, created_at=now))
+            try:
+                s.commit()
+            except IntegrityError:
+                return False
+            return True
+
+    def forget(self, before: datetime) -> int:
+        """Remove what callers said and who they are from old calls. The numbers in the reports stay."""
+        before = before.replace(tzinfo=None)
+        with self.session() as s:
+            done = s.execute(update(Call).where(Call.started_at < before, Call.phone != "").values(phone="", turns=[]))
+            s.execute(update(Call).where(Call.started_at < before).values(turns=[]))
+            s.execute(delete(Message).where(Message.created_at < before))
+            s.execute(delete(Callback).where(Callback.created_at < before, Callback.done == 1))
+            old = select(Appointment.id).where(Appointment.start < before)
+            s.execute(delete(Reminder).where(Reminder.appointment_id.in_(old)))
+            s.execute(delete(Appointment).where(Appointment.start < before))
+            s.commit()
+            return done.rowcount
 
     # ---------------------------------------------------------- the rest
 

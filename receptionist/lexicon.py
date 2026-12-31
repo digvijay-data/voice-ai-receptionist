@@ -152,7 +152,11 @@ WORDS: dict[str, str] = {
     "ruknahi": "रुक-नहीं",
     "accident": "एक्सीडेंट accident",
     "emergency": "इमरजेंसी इमर्जेंसी emergency ambulance एम्बुलेंस एंबुलेंस",
-    "attack": "अटैक attack stroke",
+    "attack": "अटैक attack",
+    "stroke": "स्ट्रोक stroke लकवा lakwa lakva paralysis",
+    "seizure": "दौरा दौरे daura daure seizure seizures convulsions मिर्गी mirgi",
+    "poison": "ज़हर जहर zeher zehar poison poisoned",
+    "suicide": "आत्महत्या खुदकुशी ख़ुदकुशी khudkushi aatmahatya suicide",
 }
 
 HINDI_NUMBERS = (

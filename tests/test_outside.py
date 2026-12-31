@@ -2,6 +2,7 @@
 
 import base64
 import json
+from datetime import timedelta
 from urllib.parse import parse_qs
 
 import httpx
@@ -10,9 +11,9 @@ import pytest
 import websockets
 
 from receptionist.config import Settings
-from receptionist.messages import MAX_ATTEMPTS, deliver
+from receptionist.messages import MAX_ATTEMPTS, deliver, queue_reminders
 from receptionist.speech.sarvam import SarvamEngine, SpeechError
-from receptionist.store import Message
+from receptionist.store import Appointment, Call, Callback, Message
 
 from .conftest import NOW, tone
 
@@ -92,3 +93,34 @@ async def test_sms_outbox_sends_retries_and_gives_up(store):
             await deliver(store, settings, client)
     assert [m.status for m in store.all(Message, Message.id)] == ["sent", "failed"]
     assert len(seen) == 2 + MAX_ATTEMPTS
+
+
+def test_reminders_go_out_once_by_day_and_not_right_after_booking(store, clock):
+    def book(start, made, phone="9811100001"):
+        return store.add(
+            Appointment(doctor_id="sharma", start=start, status="booked", patient="Rahul Verma", phone=phone, created_at=made)
+        )
+
+    tomorrow = NOW + timedelta(hours=23)
+    book(tomorrow, NOW - timedelta(days=3))
+    book(tomorrow + timedelta(minutes=30), NOW - timedelta(minutes=5))  # has just had the confirmation SMS
+    book(NOW + timedelta(days=5), NOW - timedelta(days=3))
+    book(tomorrow - timedelta(minutes=30), NOW - timedelta(days=3), phone="")
+    clock.now -= timedelta(hours=9)  # one in the morning
+    assert queue_reminders(store, clock()) == 0
+    clock.now += timedelta(hours=9)
+    assert [queue_reminders(store, clock()) for _ in range(3)] == [1, 0, 0]
+    (message,) = store.all(Message, Message.id)
+    assert "reminder for Rahul Verma, Dr. Neha Sharma, Wed 23 Dec, 9:00 AM" in message.body
+
+
+def test_old_calls_lose_their_words_and_numbers_but_still_count(store):
+    for i, days in (("old", 100), ("new", 5)):
+        at = NOW - timedelta(days=days)
+        store.save_call(id=i, phone="9811100001", channel="twilio", started_at=at, outcome="booked", turns=[{"text": "x"}], metrics={})
+        store.add(Callback(call_id=i, phone="9811100001", reason="x", created_at=at, done=1))
+        store.add(Appointment(doctor_id="rao", start=at, status="booked", patient="A", phone="9811100001", created_at=at))
+    assert store.forget(NOW - timedelta(days=90)) == 1
+    old, new = store.all(Call, Call.started_at)
+    assert (old.phone, old.turns, old.outcome) == ("", [], "booked") and new.phone and new.turns
+    assert len(store.all(Callback, Callback.id)) == len(store.all(Appointment, Appointment.id)) == 1

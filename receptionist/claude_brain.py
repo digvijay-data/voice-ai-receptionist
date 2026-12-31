@@ -112,6 +112,9 @@ class ClaudeBrain:
     def silence(self) -> Reply:
         return self.rules.silence()
 
+    def too_long(self) -> Reply:
+        return self.rules.too_long()
+
     def interrupted(self, heard: str) -> None:
         """Tell the model what the caller actually heard. The history itself stays append-only."""
         self.note = (

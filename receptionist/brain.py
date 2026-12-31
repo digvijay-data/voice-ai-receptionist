@@ -110,6 +110,15 @@ class RulesBrain:
         r = self._r(["हेलो, क्या आप लाइन पर हैं?", pending], ["Hello, are you still there?", pending], self.s.expect)
         return r  # not remembered, so "repeat" still repeats the real question
 
+    def too_long(self) -> Reply:
+        """The call has reached its time limit."""
+        reply = self.handoff("the call took too long")
+        if reply.handoff:
+            return self._remember(reply)
+        return self._remember(self._r(["रिसेप्शन से आपको कॉल आ जाएगी।", "धन्यवाद, नमस्ते।"],
+                                      ["The reception will call you back.", "Thank you, goodbye."], end=True,
+                                      action="callback"))  # fmt: skip
+
     # ---------------------------------------------------------- helpers
 
     def _r(self, hi: list[str], en: list[str], expect: str | None = None, **kw) -> Reply:
@@ -259,8 +268,8 @@ class RulesBrain:
             en = ", ".join(f"{d.name['en']} charges {say.rupees(d.fee, 'en')}" for d in doctors) + "."
             return self._aside(hi, en)
         item = next(f for f in self.clinic.faqs if f["id"] == u.faq)
-        if u.faq == "address" and self.phone:
-            self._message(f"{self.clinic.name['en']}: Vibhuti Khand, Gomti Nagar, Lucknow. Near the metro station.")
+        if u.faq == "address" and self.phone and self.clinic.address_sms:
+            self._message(f"{self.clinic.name['en']}: {self.clinic.address_sms}")
         return self._aside(item["hi"], item["en"])
 
     def _doctor_hours(self, doctor_id: str) -> Reply:
@@ -271,7 +280,7 @@ class RulesBrain:
         if not self.s.flow:
             self.s.doctor = doctor_id
         return self._aside(
-            f"{d.name['hi']} आम तौर पर {hi} तक बैठते हैं।" if doctor_id == "mehta" else f"{d.name['hi']} आम तौर पर {hi} तक बैठती हैं।",
+            f"{d.name['hi']} आम तौर पर {hi} तक {'बैठते' if d.gender == 'm' else 'बैठती'} हैं।",
             f"{d.name['en']} is usually available from {en}.",
             "क्या मैं अपॉइंटमेंट बुक कर दूँ?",
             "Shall I book an appointment?",
@@ -533,9 +542,10 @@ class RulesBrain:
 
     def _bad_day(self, d, day: date, now: datetime) -> Reply | None:
         if day > self.store.last_day(now):
-            self.s.day = None
-            return self._r(["अभी सिर्फ अगले तीस दिन तक की बुकिंग हो सकती है।", "इसमें से कौन सा दिन ठीक रहेगा?"],
-                           ["I can only book for the next thirty days.", "Which day in that period works for you?"], "day")  # fmt: skip
+            self.s.day, days = None, self.clinic.booking_window_days
+            hindi = say.HINDI_NUMBERS[days] if days < len(say.HINDI_NUMBERS) else days
+            return self._r([f"अभी सिर्फ अगले {hindi} दिन तक की बुकिंग हो सकती है।", "इसमें से कौन सा दिन ठीक रहेगा?"],
+                           [f"I can only book for the next {say.english_number(days)} days.", "Which day in that period works for you?"], "day")  # fmt: skip
         if self.store.free_slots(d, day, now, self.call_id):
             return None
         closed = not self.clinic.is_open(day)

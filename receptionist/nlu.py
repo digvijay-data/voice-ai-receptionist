@@ -101,9 +101,16 @@ def _doctor_names(aliases: tuple[str, ...]) -> frozenset[str]:
     return frozenset(t for a in aliases for t in tokens(a))
 
 
+@lru_cache
+def _symptoms(words: tuple[str, ...]) -> frozenset[str]:
+    """A clinic may list any word in either script. Words the lexicon knows match in all their spellings."""
+    return frozenset(words) | frozenset(t for w in words for t in tokens(w))
+
+
 def _keep(clinic: Clinic) -> frozenset[str]:
     """Words that must not be "repaired" into something else."""
-    return FILLER | _doctor_names(tuple(a for d in clinic.doctors for a in d.aliases))
+    names = _doctor_names(tuple(a for d in clinic.doctors for a in d.aliases))
+    return FILLER | names | _symptoms(tuple(s for d in clinic.doctors for s in d.symptoms))
 
 
 def certainty(u: Understanding, clinic: Clinic, expect: str | None) -> float:
@@ -312,7 +319,7 @@ def _doctor(toks: list[str], clinic: Clinic, expect: str | None) -> str | None:
             if match:
                 return alias[match[0]]
     for d in clinic.doctors:
-        if any(s in toks for s in d.symptoms):
+        if _symptoms(tuple(d.symptoms)) & set(toks):
             return d.id
     return None
 
@@ -434,7 +441,7 @@ BODY = set(
 
 
 def _pain_place(toks: list[str], clinic: Clinic) -> bool:
-    named = BODY | {s for d in clinic.doctors for s in d.symptoms} - {"dard"}
+    named = BODY | _symptoms(tuple(s for d in clinic.doctors for s in d.symptoms)) - {"dard"}
     return bool(named & set(toks))
 
 
@@ -448,6 +455,10 @@ def _intent(u: Understanding, clinic: Clinic, expect: str | None) -> str | None:
         has("emergency")
         or has("behosh")
         or has("accident")
+        or has("seizure")
+        or has("stroke")
+        or has("poison")
+        or has("suicide")
         or (has("seena") and (has("dard") or "tight" in toks or "भारी" in toks))
         or (has("saans") and (has("nahi") or "तकलीफ" in text or "taklif" in text or "takleef" in text or "दिक्कत" in text
             or "dikkat" in text or "फूल" in text or "phool" in text or "trouble" in toks or "not" in u.text.lower()

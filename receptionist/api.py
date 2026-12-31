@@ -24,7 +24,7 @@ from .brain import RulesBrain
 from .call import CallSession, mask
 from .config import Clinic, Settings, load_clinic
 from .lines import BrowserLine, ExotelLine, TwilioLine
-from .messages import deliver_forever
+from .messages import deliver_forever, keep_house
 from .speech import load_engine
 from .speech.base import Engine
 from .store import Appointment, Call, Callback, Store
@@ -64,9 +64,13 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.engine = engine or await asyncio.to_thread(load_engine, settings)
-        sender = asyncio.create_task(deliver_forever(store, settings))
+        jobs = [
+            asyncio.create_task(deliver_forever(store, settings)),
+            asyncio.create_task(keep_house(store, settings, clock)),
+        ]
         yield
-        sender.cancel()
+        for job in jobs:
+            job.cancel()
 
     app = FastAPI(title="Voice AI Receptionist", lifespan=lifespan)
     app.state.store, app.state.calls, app.state.clinic = store, calls, clinic
@@ -84,15 +88,28 @@ def create_app(
                 await extra(event)
 
         session = CallSession(call_id=call_id, phone=phone, channel=channel, line=line, brain=brain,
-                              engine=app.state.engine, store=store, clock=clock, on_event=on_event)  # fmt: skip
+                              engine=app.state.engine, store=store, clock=clock, on_event=on_event,
+                              max_seconds=settings.max_call_minutes * 60)  # fmt: skip
         calls[call_id] = session
         return session
+
+    def full() -> bool:
+        return len(calls) >= settings.call_limit
+
+    def turned_away(channel: str, call_id: str, phone: str) -> None:
+        """No capacity: note the caller, so the reception is rung now or calls back later."""
+        now = clock().replace(tzinfo=None)
+        store.save_call(id=call_id, phone=phone, channel=channel, started_at=now, outcome="handoff", turns=[], metrics={})
+        store.add(Callback(call_id=call_id, phone=phone, reason="all lines were busy", created_at=now))
 
     # ---------------------------------------------------------- browser calls
 
     @app.websocket("/ws/call")
     async def browser_call(ws: WebSocket):
         await ws.accept()
+        if full():
+            await ws.close(1013, "all lines are busy, please try again in a few minutes")
+            return
 
         async def tell(event: dict) -> None:
             try:
@@ -132,8 +149,13 @@ def create_app(
                         if channel == "twilio" and not valid_token(params.get("token", ""), call_id):
                             await ws.close(1008)
                             return
+                        caller = normal_phone(params.get("from", ""))
+                        if full():
+                            turned_away(channel, call_id, caller)
+                            await ws.close(1013)
+                            return
                         line = line_type(ws, stream_id)
-                        session = new_session(line, channel, call_id, normal_phone(params.get("from", "")))
+                        session = new_session(line, channel, call_id, caller)
                         await session.start()
                     case "media" if session:
                         await session.hear(line_type.decode(message["media"]["payload"]))
@@ -322,7 +344,7 @@ def create_app(
 
     @app.get("/health")
     def health() -> dict:
-        return {"ok": True, "live_calls": len(calls)}
+        return {"ok": True, "live_calls": len(calls), "call_limit": settings.call_limit}
 
     @app.get("/")
     def index() -> FileResponse:

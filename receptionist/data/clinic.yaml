@@ -8,12 +8,15 @@ holidays: ["2027-01-26", "2027-03-22", "2027-08-15"]
 booking_window_days: 30
 reception_hours: "09:00-20:30" # outside these hours a hand-off becomes a call-back request
 handoff_number: "+915550100200" # fictional
+address_sms: "Vibhuti Khand, Gomti Nagar, Lucknow. Near the metro station."
+reminder_hours: 24            # SMS this long before the appointment, 0 for none
 
 doctors:
   - id: sharma
     name: {hi: "डॉक्टर नेहा शर्मा", en: "Doctor Neha Sharma"}
     aliases: [sharma, neha, शर्मा, शर्मा जी, नेहा]
     specialty: {hi: "दाँतों की डॉक्टर", en: "dentist"}
+    # Any word a caller may use, in either script. Words from lexicon.py cover all their spellings at once.
     symptoms: [dant, dental, cavity, rootcanal, braces, masude, scaling]
     fee: 500
     slot_minutes: 30
@@ -25,6 +28,7 @@ doctors:
     symptoms: [skin, pimple, hairfall, khujli, daag, allergy]
     fee: 700
     slot_minutes: 20
+    gender: m
     sessions: {default: ["11:00-14:00"], 1: ["16:00-19:00"], 3: ["16:00-19:00"]}
   - id: rao
     name: {hi: "डॉक्टर कविता राव", en: "Doctor Kavita Rao"}

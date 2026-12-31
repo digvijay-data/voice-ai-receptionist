@@ -29,6 +29,7 @@ class Doctor:
     fee: int
     slot_minutes: int
     sessions: dict
+    gender: str = "f"  # Hindi verbs need it: "baithti hain" or "baithte hain"
 
     def sessions_on(self, day: date) -> list[tuple[time, time]]:
         spans = self.sessions.get(day.weekday(), self.sessions["default"])
@@ -48,6 +49,8 @@ class Clinic:
     handoff_number: str
     doctors: list[Doctor]
     faqs: list[dict]
+    address_sms: str = ""
+    reminder_hours: int = 0  # 0: no reminders
 
     def doctor(self, doctor_id: str) -> Doctor:
         return next(d for d in self.doctors if d.id == doctor_id)
@@ -74,6 +77,8 @@ def load_clinic(path: str | Path | None = None) -> Clinic:
         handoff_number=raw["handoff_number"],
         doctors=[Doctor(**d) for d in raw["doctors"]],
         faqs=raw["faqs"],
+        address_sms=raw.get("address_sms", ""),
+        reminder_hours=raw.get("reminder_hours", 0),
     )
 
 
@@ -93,6 +98,14 @@ class Settings:
     twilio_from: str = field(default_factory=lambda: os.getenv("TWILIO_FROM", ""))
     stream_token: str = field(default_factory=lambda: os.getenv("STREAM_TOKEN", ""))
     admin_token: str = field(default_factory=lambda: os.getenv("ADMIN_TOKEN", ""))
+    max_calls: int = field(default_factory=lambda: int(os.getenv("MAX_CALLS") or 0))  # 0: from the machine
+    max_call_minutes: float = field(default_factory=lambda: float(os.getenv("MAX_CALL_MINUTES") or 10))
+    retention_days: int = field(default_factory=lambda: int(os.getenv("RETENTION_DAYS") or 90))  # 0: keep everything
+
+    @property
+    def call_limit(self) -> int:
+        """Local speech needs about four cores per call. One caller too many would make every call stutter."""
+        return self.max_calls or (max(1, (os.cpu_count() or 4) // 4) if self.speech == "local" else 20)
 
 
 @lru_cache

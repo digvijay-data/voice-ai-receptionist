@@ -96,7 +96,8 @@ class Voice:
 
 class CallSession:
     def __init__(self, *, call_id: str, phone: str, channel: str, line: Line, brain, engine: Engine, store: Store,
-                 clock: Callable[[], datetime], on_event: Callable[[dict], Awaitable[None]] | None = None):  # fmt: skip
+                 clock: Callable[[], datetime], on_event: Callable[[dict], Awaitable[None]] | None = None,
+                 max_seconds: float = 600):  # fmt: skip
         self.call_id, self.phone, self.channel = call_id, phone, channel
         self.line, self.brain, self.store, self.clock = line, brain, store, clock
         self.emit = on_event or _nothing
@@ -115,8 +116,10 @@ class CallSession:
         self.idle_ms = 0.0
         self.started = clock()
         self.t0 = self.loop.time()
+        self._ending = False
         self.waiting = False  # a caller's turn is unanswered: the next audio out stops the latency clock
         self.over = False
+        self.max_seconds = max_seconds
         self.outcome = "abandoned"
         self.done = asyncio.Event()
 
@@ -166,6 +169,11 @@ class CallSession:
     async def hear(self, pcm: np.ndarray) -> None:
         """Called for every packet from the line (20 ms on a phone)."""
         if self.over:
+            return
+        if self.loop.time() - self.t0 > self.max_seconds and not self._ending and not self._thinking():
+            self._ending = True  # someone who needs this long needs a person, and a forgotten line must not stay open
+            self._reply_with(self.brain.too_long())
+        if self._ending:
             return
         ms = len(pcm) / RATE * 1000
         event = self.turn.frame(self.vad(pcm), ms)

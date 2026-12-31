@@ -252,3 +252,29 @@ def test_browser_call_sends_audio_and_events(clinic):
             else:
                 kinds.append(json.loads(message["text"])["type"])
         assert audio and kinds[:2] == ["call", "agent"] and "caller" in kinds
+
+
+def test_when_all_lines_are_busy_the_reception_is_rung(clinic):
+    app, _ = make(clinic, max_calls=1)
+    with TestClient(app) as client, client.websocket_connect("/twilio/stream") as first:
+        phone = Phone(first)
+        phone.start("CA1")
+        assert phone.until("media")
+        with client.websocket_connect("/twilio/stream") as second:
+            Phone(second).start("CA2")
+            with pytest.raises(WebSocketDisconnect):
+                second.receive_json()
+        assert f"<Dial>{clinic.handoff_number}</Dial>" in client.post("/twilio/after", data={"CallSid": "CA2"}).text
+        assert "Hangup" in client.post("/twilio/after", data={"CallSid": "CA1"}).text
+    assert one(app.state.store, Callback).reason == "all lines were busy"
+
+
+def test_a_call_cannot_go_on_for_ever(clinic):
+    app, engine = make(clinic, max_call_minutes=0.02)
+    with TestClient(app) as client, client.websocket_connect("/twilio/stream") as ws:
+        phone = Phone(ws)
+        phone.start()
+        phone.quiet(2.5)
+        assert phone.until("mark")
+    assert one(app.state.store, Call).outcome == "handoff"
+    assert "रिसेप्शन" in engine.spoken[-2][1]
