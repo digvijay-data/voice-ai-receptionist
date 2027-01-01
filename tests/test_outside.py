@@ -117,7 +117,9 @@ def test_reminders_go_out_once_by_day_and_not_right_after_booking(store, clock):
 def test_old_calls_lose_their_words_and_numbers_but_still_count(store):
     for i, days in (("old", 100), ("new", 5)):
         at = NOW - timedelta(days=days)
-        store.save_call(id=i, phone="9811100001", channel="twilio", started_at=at, outcome="booked", turns=[{"text": "x"}], metrics={})
+        store.save_call(
+            id=i, phone="9811100001", channel="twilio", started_at=at, outcome="booked", turns=[{"text": "x"}], metrics={}
+        )
         store.add(Callback(call_id=i, phone="9811100001", reason="x", created_at=at, done=1))
         store.add(Appointment(doctor_id="rao", start=at, status="booked", patient="A", phone="9811100001", created_at=at))
     assert store.forget(NOW - timedelta(days=90)) == 1
